@@ -1,5 +1,16 @@
 # Roadmap
 
+## CampusConnect advanced ERP modules — staged delivery
+- [ ] Module 1 — Examination & Results: schedules, assigned-faculty marks entry, admin publication, student schedule/results
+- [ ] Module 2 — Fee management enhancements
+- [ ] Module 3 — Centralized notifications
+- [ ] Module 4 — Placement and internships
+- [ ] Module 5 — Hostel management enhancements
+- [ ] Module 6 — Library management
+- [ ] Module 7 — AI student assistant
+
+Only Module 1 is in scope for the current step; later modules remain planned for subsequent steps.
+
 ## Done — Batch 1 (verified in preview)
 - [x] Mobile navbar: Dashboard icon next to theme/logout + "Go to Dashboard" at top of hamburger drawer (Navbar.tsx)
 - [x] Login greeting: "Welcome back, {full_name}! 👋" (Login.tsx, LoginModal.tsx)
