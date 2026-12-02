@@ -7,7 +7,7 @@ import { useTheme } from "@/contexts/ThemeContext";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import {
-  User, Calendar as CalIcon, Users, FileText, BookOpen,
+  User, Calendar as CalIcon, CalendarDays, Users, FileText, BookOpen,
   BarChart3, Building2, PartyPopper, Megaphone, LogOut, Menu, Sun, Moon, Home, CalendarCheck, KeyRound, Wallet, ArrowLeft,
   FolderOpen,
 } from "lucide-react";
@@ -17,6 +17,7 @@ interface NavItem { to: string; label: string; icon: any; }
 const NAV: NavItem[] = [
   { to: "/student", label: "My Profile", icon: User },
   { to: "/student/timetable", label: "Time Table", icon: CalIcon },
+  { to: "/student/examinations", label: "Exam Schedule", icon: CalendarDays },
   { to: "/student/faculty", label: "Faculty", icon: Users },
   { to: "/student/assignments", label: "Assignments", icon: FileText },
   { to: "/student/attendance", label: "Attendance", icon: CalendarCheck },

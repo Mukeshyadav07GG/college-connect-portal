@@ -27,7 +27,7 @@ const baseItems = [
   { to: "/faculty/assignments", label: "Assignments", icon: <FileText className="h-4 w-4" /> },
   { to: "/faculty/submissions", label: "Submissions", icon: <Inbox className="h-4 w-4" /> },
   { to: "/faculty/syllabus", label: "Syllabus", icon: <BookOpen className="h-4 w-4" /> },
-  { to: "/faculty/results", label: "Results", icon: <Award className="h-4 w-4" /> },
+  { to: "/faculty/marks-entry", label: "Marks Entry", icon: <Award className="h-4 w-4" /> },
   { to: "/faculty/announcements", label: "Announcements", icon: <Megaphone className="h-4 w-4" /> },
   { to: "/faculty/events", label: "Events", icon: <PartyPopper className="h-4 w-4" /> },
 ];
@@ -56,6 +56,7 @@ const FacultyDashboard = () => {
           <Route path="attendance" element={<Attendance />} />
           <Route path="assignments" element={<AssignmentCreate />} />
           <Route path="submissions" element={<SubmissionsViewer />} />
+          <Route path="marks-entry" element={<ResultUpload />} />
           <Route path="results" element={<ResultUpload />} />
           <Route path="announcements" element={<AnnouncementsAdmin />} />
           <Route path="events" element={<EventsAdmin />} />

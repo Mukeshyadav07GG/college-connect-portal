@@ -64,6 +64,13 @@
       "when": 1794325475348,
       "tag": "0008_disable_unverified_gps_attendance",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796184284927,
+      "tag": "0009_examination_results_core",
+      "breakpoints": true
     }
   ]
 }

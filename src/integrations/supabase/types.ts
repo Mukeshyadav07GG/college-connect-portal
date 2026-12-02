@@ -270,6 +270,64 @@ export type Database = {
         }
         Relationships: []
       }
+      exams: {
+        Row: {
+          academic_year: string
+          branch: string
+          created_at: string
+          created_by: string | null
+          end_time: string | null
+          exam_date: string
+          exam_type: string
+          id: string
+          max_marks: number
+          passing_marks: number
+          semester: string
+          start_time: string | null
+          status: string
+          subject_code: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          academic_year: string
+          branch: string
+          created_at?: string
+          created_by?: string | null
+          end_time?: string | null
+          exam_date: string
+          exam_type: string
+          id?: string
+          max_marks?: number
+          passing_marks?: number
+          semester: string
+          start_time?: string | null
+          status?: string
+          subject_code: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          academic_year?: string
+          branch?: string
+          created_at?: string
+          created_by?: string | null
+          end_time?: string | null
+          exam_date?: string
+          exam_type?: string
+          id?: string
+          max_marks?: number
+          passing_marks?: number
+          semester?: string
+          start_time?: string | null
+          status?: string
+          subject_code?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       faculty: {
         Row: {
           available_time: string | null
@@ -506,36 +564,107 @@ export type Database = {
         }
         Relationships: []
       }
+      result_audit_log: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          id: string
+          new_marks: number | null
+          new_status: string | null
+          old_marks: number | null
+          old_status: string | null
+          result_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          new_marks?: number | null
+          new_status?: string | null
+          old_marks?: number | null
+          old_status?: string | null
+          result_id: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          new_marks?: number | null
+          new_status?: string | null
+          old_marks?: number | null
+          old_status?: string | null
+          result_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "result_audit_log_result_id_fkey"
+            columns: ["result_id"]
+            isOneToOne: false
+            referencedRelation: "results"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       results: {
         Row: {
           created_at: string
+          entered_by: string | null
+          exam_id: string | null
           exam_type: string
           id: string
           marks: number
           max_marks: number
+          publication_status: string
+          published_at: string | null
+          remarks: string | null
           student_id: string
           subject_code: string
+          submitted_at: string | null
         }
         ComputedFields: never
         Insert: {
           created_at?: string
+          entered_by?: string | null
+          exam_id?: string | null
           exam_type: string
           id?: string
           marks: number
           max_marks?: number
+          publication_status?: string
+          published_at?: string | null
+          remarks?: string | null
           student_id: string
           subject_code: string
+          submitted_at?: string | null
         }
         Update: {
           created_at?: string
+          entered_by?: string | null
+          exam_id?: string | null
           exam_type?: string
           id?: string
           marks?: number
           max_marks?: number
+          publication_status?: string
+          published_at?: string | null
+          remarks?: string | null
           student_id?: string
           subject_code?: string
+          submitted_at?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "results_exam_id_fkey"
+            columns: ["exam_id"]
+            isOneToOne: false
+            referencedRelation: "exams"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       student_documents: {
         Row: {
@@ -844,6 +973,7 @@ export type Database = {
           isSetofReturn: true
         }
       }
+      can_manage_subject: { Args: { _subject_code: string }; Returns: boolean }
       geo_check_in:
         | {
             Args: { _lat: number; _lng: number; _subject_code: string }
@@ -894,6 +1024,7 @@ export type Database = {
         Returns: boolean
       }
       is_fee_manager: { Args: { _user_id: string }; Returns: boolean }
+      normalize_faculty_name: { Args: { _name: string }; Returns: string }
       sync_syllabus_faculty_from_timetable: {
         Args: Record<PropertyKey, never>
         Returns: number

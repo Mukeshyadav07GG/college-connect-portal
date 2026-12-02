@@ -15,6 +15,7 @@ const Announcements = lazy(() => import("@/components/student/Announcements").th
 const StudentFees = lazy(() => import("@/components/student/StudentFees").then(m => ({ default: m.StudentFees })));
 
 const MyDocuments = lazy(() => import("@/components/student/MyDocuments").then(m => ({ default: m.MyDocuments })));
+const ExamSchedule = lazy(() => import("@/components/student/ExamSchedule").then(m => ({ default: m.ExamSchedule })));
 
 const Fallback = () => (
   <div className="p-6 text-sm text-muted-foreground">Loading…</div>
@@ -27,6 +28,7 @@ const StudentDashboard = () => {
         <Routes>
           <Route index element={<Profile />} />
           <Route path="timetable" element={<Timetable />} />
+          <Route path="examinations" element={<ExamSchedule />} />
           <Route path="faculty" element={<FacultyDirectory />} />
           <Route path="assignments" element={<Assignments />} />
           <Route path="attendance" element={<AttendanceHistory />} />
