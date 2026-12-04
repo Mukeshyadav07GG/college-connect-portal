@@ -9,7 +9,12 @@
 - [ ] Module 6 — Library management
 - [ ] Module 7 — AI student assistant
 
-Only Module 1 is in scope for the current step; later modules remain planned for subsequent steps.
+Target 2 — AI Student Assistant is the current step; other modules remain planned.
+
+## Current build — Target 2: AI Student Assistant
+- [ ] Secure student-only text chat with live RLS-scoped ERP context
+- [ ] Floating robot launcher, glass drawer, quick prompts, and typing effect
+- [ ] Verify an authenticated student request and responsive preview
 
 ## Done — Batch 1 (verified in preview)
 - [x] Mobile navbar: Dashboard icon next to theme/logout + "Go to Dashboard" at top of hamburger drawer (Navbar.tsx)
