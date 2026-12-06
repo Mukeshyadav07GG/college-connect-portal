@@ -13,8 +13,9 @@ Target 2 — AI Student Assistant is the current step; other modules remain plan
 
 ## Current build — Target 2: AI Student Assistant
 - [ ] Secure student-only text chat with live RLS-scoped ERP context
-- [ ] Floating robot launcher, glass drawer, quick prompts, and typing effect
-- [ ] Verify an authenticated student request and responsive preview
+- [x] Floating robot launcher, glass drawer, quick prompts, and typing effect (preview replies only)
+- [ ] Connect real AI responses and authenticated, RLS-scoped ERP data
+- [ ] Verify live AI/ERP requests and responsive student preview
 
 ## Done — Batch 1 (verified in preview)
 - [x] Mobile navbar: Dashboard icon next to theme/logout + "Go to Dashboard" at top of hamburger drawer (Navbar.tsx)

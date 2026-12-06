@@ -1,4 +1,5 @@
 import { UserAvatar } from "@/components/UserAvatar";
+import { StudentAiAssistant } from "@/components/student/StudentAiAssistant";
 import { useEffect, ReactNode, useState } from "react";
 import collegeLogo from "@/assets/knmiet-logo.jpg";
 import { Link, useLocation, useNavigate, Outlet } from "react-router-dom";
@@ -167,6 +168,7 @@ export const StudentLayout = ({ children }: { children?: ReactNode }) => {
           </div>
         </main>
       </div>
+      <StudentAiAssistant displayName={profile?.full_name} />
     </div>
   );
 };

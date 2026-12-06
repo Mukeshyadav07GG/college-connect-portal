@@ -6,3 +6,4 @@
 - Timetable day names are stored as full names (`Monday`…`Saturday`); always match through `normDay()`.
 - Examination schedules live in `public.exams`, while marks stay in `public.results`; database row-level policies enforce exam visibility, assigned-subject faculty access, and published-only student results.
 - Student AI requests run only in `supabase/functions/student-assistant`; validate the caller's JWT and student role, then query with the caller-authenticated client and RLS instead of accepting a client-supplied student ID.
+- Keep the student AI launcher and chat UI in `StudentAiAssistant`; its frontend preview must not imply live AI or ERP data until the secured function is connected.
