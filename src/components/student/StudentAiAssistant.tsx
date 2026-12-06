@@ -54,7 +54,7 @@ export function StudentAiAssistant({ displayName }: { displayName?: string | nul
   const [typingId, setTypingId] = useState<number | null>(null);
   const [typedLength, setTypedLength] = useState(0);
   const nextId = useRef(1);
-  const replyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const replyTimer = useRef<ReturnType<typeof window.setTimeout> | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
